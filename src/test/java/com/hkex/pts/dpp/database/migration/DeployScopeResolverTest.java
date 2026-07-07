@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.hkex.pts.dpp.database.config.DppDatabaseProperties;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class DeployScopeResolverTest {
@@ -13,7 +14,7 @@ class DeployScopeResolverTest {
     @Test
     void resolvesAmoAndGatewayInDeterministicOrder() {
         DppDatabaseProperties properties = new DppDatabaseProperties();
-        properties.getDeploy().setServices("gateway, amo, amo");
+        properties.getDeploy().setServices(List.of("gateway", "amo", "amo"));
 
         assertThat(resolver.resolve(properties)).containsExactly(DatabaseService.AMO, DatabaseService.GATEWAY);
     }
@@ -30,7 +31,7 @@ class DeployScopeResolverTest {
     @Test
     void rejectsUnknownService() {
         DppDatabaseProperties properties = new DppDatabaseProperties();
-        properties.getDeploy().setServices("amo,billing");
+        properties.getDeploy().setServices(List.of("amo", "billing"));
 
         assertThatThrownBy(() -> resolver.resolve(properties))
                 .isInstanceOf(IllegalArgumentException.class)

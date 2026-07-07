@@ -23,6 +23,16 @@ DPP_AMO_DB_PASSWORD=...
 DPP_GATEWAY_DB_PASSWORD=...
 ```
 
+The same scope can be expressed as native YAML:
+
+```yaml
+dpp:
+  deploy:
+    services:
+      - amo
+      - gateway
+```
+
 Supported modes:
 
 ```bash

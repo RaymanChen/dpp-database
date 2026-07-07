@@ -2,7 +2,9 @@ package com.hkex.pts.dpp.database.config;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -22,7 +24,7 @@ public class DppDatabaseProperties {
     @Data
     public static class Deploy {
         private String mode = "migrate";
-        private String services = "";
+        private List<String> services = new ArrayList<>();
         private boolean requireTarget = true;
     }
 
@@ -39,8 +41,7 @@ public class DppDatabaseProperties {
         @NotBlank
         private String schema;
 
-        @NotBlank
-        private String locations;
+        private List<String> locations = new ArrayList<>();
 
         @NotBlank
         private String table;

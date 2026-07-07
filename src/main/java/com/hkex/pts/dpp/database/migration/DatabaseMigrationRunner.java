@@ -57,7 +57,7 @@ public class DatabaseMigrationRunner {
                 .dataSource(database.getUrl(), database.getUser(), database.getPassword())
                 .schemas(database.getSchema())
                 .defaultSchema(database.getSchema())
-                .locations(database.getLocations())
+                .locations(database.getLocations().toArray(String[]::new))
                 .table(database.getTable())
                 .cleanDisabled(true)
                 .baselineOnMigrate(false)
@@ -77,6 +77,10 @@ public class DatabaseMigrationRunner {
     private void validateDatabaseConfig(DatabaseService service, Database database) {
         if (database == null) {
             throw new IllegalArgumentException("Missing database configuration for selected service: " + service.configKey());
+        }
+
+        if (database.getLocations() == null || database.getLocations().isEmpty()) {
+            throw new IllegalArgumentException("Missing migration locations for selected service: " + service.configKey());
         }
 
         if (properties.getDeploy().isRequireTarget() && !StringUtils.hasText(database.getTarget())) {

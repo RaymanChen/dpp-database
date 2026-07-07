@@ -9,7 +9,7 @@ spring:
 dpp:
   deploy:
     mode: ${DPP_DEPLOY_MODE:migrate}
-    services: ${DPP_DEPLOY_SERVICES:}
+    services: []
     require-target: ${DPP_DEPLOY_REQUIRE_TARGET:true}
   databases:
     amo:
@@ -17,7 +17,8 @@ dpp:
       user: ${DPP_AMO_DB_USER:flyway_amo_user}
       password: ${DPP_AMO_DB_PASSWORD:}
       schema: amo
-      locations: classpath:db/migration/amo
+      locations:
+        - classpath:db/migration/amo
       table: flyway_schema_history_amo
       target: ${DPP_DEPLOY_AMO_TARGET:}
     gateway:
@@ -25,6 +26,7 @@ dpp:
       user: ${DPP_GATEWAY_DB_USER:flyway_pg_user}
       password: ${DPP_GATEWAY_DB_PASSWORD:}
       schema: pg
-      locations: classpath:db/migration/gateway
+      locations:
+        - classpath:db/migration/gateway
       table: flyway_schema_history_gateway
       target: ${DPP_DEPLOY_GATEWAY_TARGET:}
