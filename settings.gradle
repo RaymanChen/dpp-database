@@ -1,0 +1,30 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenLocal()
+        def dppMavenRepositoryUrl = System.getenv('DPP_MAVEN_REPOSITORY_URL')
+        if (dppMavenRepositoryUrl) {
+            maven {
+                url = uri(dppMavenRepositoryUrl)
+                def dppMavenUsername = System.getenv('DPP_MAVEN_USERNAME')
+                def dppMavenPassword = System.getenv('DPP_MAVEN_PASSWORD')
+                if (dppMavenUsername && dppMavenPassword) {
+                    credentials {
+                        username = dppMavenUsername
+                        password = dppMavenPassword
+                    }
+                }
+            }
+        }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'dpp-database'

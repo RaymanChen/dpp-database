@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: dpp-database
+  main:
+    web-application-type: none
+  flyway:
+    enabled: false
+
+dpp:
+  deploy:
+    mode: ${DPP_DEPLOY_MODE:migrate}
+    services: ${DPP_DEPLOY_SERVICES:}
+    require-target: ${DPP_DEPLOY_REQUIRE_TARGET:true}
+  databases:
+    amo:
+      url: ${DPP_AMO_DB_URL:jdbc:gaussdb://10.74.151.85:8000/dpp_amo_dev?logger=Slf4JLogger&ssl=true&currentSchema=amo}
+      user: ${DPP_AMO_DB_USER:flyway_amo_user}
+      password: ${DPP_AMO_DB_PASSWORD:}
+      schema: amo
+      locations: classpath:db/migration/amo
+      table: flyway_schema_history_amo
+      target: ${DPP_DEPLOY_AMO_TARGET:}
+    gateway:
+      url: ${DPP_GATEWAY_DB_URL:jdbc:gaussdb://10.74.151.85:8000/dpp_pg_dev?logger=Slf4JLogger&ssl=true&currentSchema=pg}
+      user: ${DPP_GATEWAY_DB_USER:flyway_pg_user}
+      password: ${DPP_GATEWAY_DB_PASSWORD:}
+      schema: pg
+      locations: classpath:db/migration/gateway
+      table: flyway_schema_history_gateway
+      target: ${DPP_DEPLOY_GATEWAY_TARGET:}
